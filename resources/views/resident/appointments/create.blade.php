@@ -99,10 +99,10 @@
                 <div class="form-group">
                     <label class="form-label" for="contact_number">Contact Number <span>*</span></label>
                     <input
-                        id="contact_number" type="text" name="contact_number"
+                        id="contact_number" type="text" name="contact_number" 
                         class="form-control {{ $errors->has('contact_number') ? 'is-invalid' : '' }}"
                         value="{{ old('contact_number') }}"
-                        required placeholder="09XXXXXXXXX"
+                        maxlength="11" required placeholder="09XX-XXX-XXXX"
                     >
                     @error('contact_number')
                         <div class="invalid-feedback">{{ $message }}</div>

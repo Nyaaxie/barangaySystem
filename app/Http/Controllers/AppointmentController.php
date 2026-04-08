@@ -62,6 +62,7 @@ class AppointmentController extends Controller
             'time_slot'        => $validated['time_slot'],
             'notes'            => $validated['notes'] ?? null,
             'status'           => 'pending',
+            
         ]);
 
         return redirect()->route('appointments.index')

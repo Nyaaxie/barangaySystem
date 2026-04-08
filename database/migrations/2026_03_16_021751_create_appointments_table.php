@@ -16,11 +16,21 @@ return new class extends Migration
             $table->foreignId('resident_id')->nullable()->constrained()->cascadeOnDelete();
             $table->string('name');
             $table->string('contact_number', 11);
-            $table->enum('service_type', ['Barangay Clearance', 'Business Permit', 'Indigency Certificate', 'Residency Certificate', 'Other']);
+            $table->enum('service_type', [
+            'certificate_request',
+            'complaint_follow_up', 
+            'business_permit',
+            'medical_assistance', 
+            'legal_assistance',    
+            'barangay_clearance', 
+            'indigency_certificate', 
+            'residency_certificate', 
+            'other'
+        ]);
             $table->date('appointment_date');
             $table->string('time_slot');
             $table->text('notes')->nullable();
-            $table->enum('status', ['pending', 'confirmed', 'completed', 'canceled'])->default('pending');
+            $table->enum('status', ['pending', 'approved', 'completed', 'canceled'])->default('pending');
             $table->timestamps();
         });
     }
